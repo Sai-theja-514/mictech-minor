@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard | MIC College of Technology</title>
+  <link rel="stylesheet" href="dashboard.css?v=2">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap" rel="stylesheet" />
+
+  <!-- jsPDF and AutoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo-title">
+      <img src="logo-mic.png" class="navbar-logo" alt="MIC College Logo" />
+      
+    </div>
+    <button class="navbar-home-btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <!-- Dashboard Container -->
+  <div class="container dashboard">
+    <h2>Minor Course Registration Summary</h2>
+
+    <div class="cards-layout">
+      <!-- Left Column: Branch Summary -->
+      <div class="column branch-column">
+  
+        <h3>Branch Summary</h3>
+        <div class="branch-cards-container">
+          <!-- JS will inject branch cards -->
+        </div>
+      </div>
+
+             
+  <div class="vertical-separator"></div> <!-- Separator Line -->
+
+      <!-- Right Column: Minor Course Summary -->
+      <div class="column minor-column">
+        <h3>Minor Course Summary</h3>
+        <div class="minor-cards-container">
+          <!-- JS will inject minor course cards -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay and Student List Modal -->
+  <div id="modal-overlay" onclick="hideModal()"></div>
+  <div id="student-modal" role="dialog" aria-modal="true" aria-labelledby="branch-title">
+    <div class="modal-header">
+      <h3 id="branch-title">Branch Students</h3>
+      <button class="close-btn" aria-label="Close modal" onclick="hideModal()">&times;</button>
+    </div>
+
+    <!-- Filter Dropdown -->
+    <label for="minor-filter" style="font-weight: bold;">Filter by Minor Course:</label>
+    <select id="minor-filter" onchange="applyFilter()" style="margin: 10px 0 20px; padding: 6px; font-size: 1rem;">
+      <option value="all">All</option>
+    </select>
+
+    <!-- Download Buttons -->
+    <button id="download-btn" onclick="exportToExcel()">Download Excel</button>
+    <button id="download-pdf-btn" onclick="exportToPDF()">Download PDF</button>
+
+
+    <!-- Student List Table -->
+    <table id="students-list" aria-describedby="branch-title">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Roll No</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Minor Course</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- JS will inject rows -->
+      </tbody>
+    </table>
+  </div>
+  <!-- jsPDF Core -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- jsPDF AutoTable plugin -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Make jsPDF available globally -->
+<script>
+  window.jsPDF = window.jspdf.jsPDF;
+</script>
+
+
+  <script type="module" src="dashboard.js?v=4"></script>
+
+</body>
+</html>

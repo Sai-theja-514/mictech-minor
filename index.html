@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MIC College of Technology</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css?=v2">
+  <link rel="icon" href="path/to/favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="data:,">
+
+
+</head>
+<body>
+  <header>
+    <img src="logo-mic.png" alt="MIC College of Technology Logo" class="logo">
+    <nav>
+      <div class="nav-buttons">
+        <a href="registrationform.html" class="nav-btn">Register</a>
+        <a href="adminlogin.html" class="nav-btn admin-btn">Admin</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="content-card">
+      <p>
+        Students can earn a Minor degree by completing 18 extra credits (including MOOCs) from another branch starting 4th semester. A separate CGPA will be shown, but class award depends only on the major degree.
+
+      </p>
+      <button class="action-btn" onclick="window.location.href='registrationform.html'">Register</button>
+    </section>
+  </main>
+
+  <!-- Chatbot Floating Button & Window -->
+<div id="chatbot-widget">
+  <div id="chatbot-header">Ask Me</div>
+  <div id="chatbot-messages"></div>
+  <div id="chatbot-input-area">
+    <input type="text" id="chatbot-input" placeholder="Type your message..." />
+    <button id="chatbot-send">Send</button>
+  </div>
+</div>
+
+<!-- Floating Icon -->
+<div id="chatbot-toggle">💬</div>
+
+<script src="chatbot.js"></script>
+
+</body>
+</html>

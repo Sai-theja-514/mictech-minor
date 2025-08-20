@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login - MIC College of Technology</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    
+  <main>
+    <nav class="navbar">
+        <div class="navbar-logo-title">
+          <img src="logo-mic.png" alt="lo" class="navbar-logo">
+          
+        </div>
+        <a class="navbar-home-btn" href="index.html">Home</a>
+      </nav>
+      
+    <form class="login-card" onsubmit="return validateLogin(event)">
+      <h2>Admin Login</h2>
+      <input type="text" placeholder="User ID" id="userid" autocomplete="username" required>
+      <input type="password" placeholder="Password" id="password" autocomplete="current-password" required>
+      <button type="submit" class="login-btn">Login</button>
+      <div class="error" id="error-msg" style="display: none;">Invalid credentials. Try again.</div>
+    </form>
+  </main>
+  <script src="script1.js?=v3"></script>
+</body>
+</html>

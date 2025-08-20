@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Minor Registration - MIC College of Technology</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="register.css?=v2">
+    <!-- jsPDF and AutoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-logo-title">
+          <img src="logo-mic.png" alt="MIC College Logo" class="navbar-logo">
+          
+        </div>
+        <a class="navbar-home-btn" href="index.html">Home</a>
+      </nav>
+      
+  <div class="container">
+    <div class="form-section">
+      <form id="registerForm" method="POST" action="register.php" autocomplete="off">
+        <h2>Minor Registration</h2>
+        <div class="input-group">
+  <label>Register Number</label>
+  <input type="text" id="regno" name="regno" pattern="[A-Za-z0-9]+" required>
+</div>
+
+        <div class="input-group">
+          <label>Name</label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" pattern="[0-9]{10}" required>
+        </div>
+        <div class="input-group">
+          <label>Branch of Study</label>
+          <select name="branch" id="branch" required>
+            <option value="">Select Branch</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="AIML">AIML</option>
+            <option value="AIDS">AIDS</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Minor-course option</label>
+          <select name="minor_course" id="minor_course" required>
+            <option value="">Select Minor Course</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="AIML">AIML</option>
+            <option value="AIDS">AIDS</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+          </select>
+        </div>
+        <button type="submit" class="register-btn">Register</button>
+      </form>
+    </div>
+    <div class="info-section">
+      <h3>Objectives of Minor</h3>
+<ul>
+  <li>Diversify student knowledge.</li>
+  <li>Improve employability.</li>
+  <li>Provide additional professional skills.</li>
+  <li>Allow specialization in other engineering streams.</li>
+</ul>
+
+<h3>Applicability</h3>
+<ul>
+  <li>Open to all B.Tech (Regular & Lateral Entry) students.</li>
+  <li>Credits cannot be transferred between major and minor.</li>
+</ul>
+
+<h3>Credit Requirement</h3>
+<ul>
+  <li>Students must earn 18 additional credits (beyond 160 for B.Tech):</li>
+      <li>At least 3 credits from NPTEL/SWAYAM MOOCs.</li>
+      <li>Remaining credits from 5 theory courses (3 credits each) or a mix of theory + labs.</li>
+  <li>Courses decided by the respective department.</li>
+</ul>
+
+<h3>Structure & Rules</h3>
+<ul>
+  <li>18 credits must be completed for minor.</li>
+  <li>Courses can be offline or online (NPTEL/SWAYAM).</li>
+  <li>Attendance requirement: 65% minimum for minor courses.</li>
+  <li>Students detained in major due to attendance/performance cannot continue minor.</li>
+  <li>No electives from parent department allowed.</li>
+</ul>
+
+<h3>Monitoring & Exams</h3>
+<ul>
+  <li>Progress monitored by advisor/mentor from parent department.</li>
+  <li>Max 60 seats per minor program, filled on merit.</li>
+  <li>Exams and evaluation same as B.Tech regular courses.</li>
+  <li>Separate transcript issued for minor subjects.</li>
+  <li>Both major and minor must be completed within 4 years (regular) / 3 years (lateral entry).</li>
+  <li>CGPA of major considered for class award, minor only shown separately.</li>
+</ul>
+
+    </div>
+  </div>
+
+  <!-- jsPDF Core -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- jsPDF AutoTable plugin -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Make jsPDF available globally -->
+<script>
+  window.jsPDF = window.jspdf.jsPDF;
+</script>
+  <script src="register.js?=v3"></script>
+</body>
+</html>
